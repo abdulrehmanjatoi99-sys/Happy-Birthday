@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สุขสันต์วันเกิดนะ Mommy 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-light: #ffe6ea;
+            --pink-medium: #ffb6c1;
+            --pink-dark: #d87093;
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --white: #ffffff;
+            --text-main: #5a3d46;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--pink-light), #fff0f5);
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Music Button */
+        #music-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--white);
+            border: 2px solid var(--pink-medium);
+            border-radius: 50px;
+            padding: 10px 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 182, 193, 0.5);
+            font-size: 1rem;
+            color: var(--pink-dark);
+            transition: all 0.3s;
+        }
+        #music-btn:hover {
+            transform: scale(1.05);
+            background: var(--pink-light);
+        }
+
+        /* Floating Hearts Background */
+        .heart {
+            position: fixed;
+            bottom: -10vh;
+            font-size: 1.5rem;
+            color: var(--pink-medium);
+            opacity: 0.6;
+            animation: floatUp linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Page Container */
+        .page {
+            display: none;
+            opacity: 0;
+            min-height: 100vh;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: opacity 1s ease-in-out;
+            z-index: 10;
+        }
+
+        .page.active {
+            display: flex;
+            opacity: 1;
+            position: relative;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 2.5rem;
+            color: var(--pink-dark);
+            text-align: center;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        h2 {
+            font-size: 1.5rem;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+        p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(45deg, var(--pink-medium), var(--pink-dark));
+            color: var(--white);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(216, 112, 147, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 20px;
+            z-index: 20;
+        }
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(216, 112, 147, 0.6);
+        }
+
+        /* Cards */
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            border: 2px solid var(--pink-light);
+            animation: fadeIn 1.5s ease;
+        }
+
+        /* Memories Timeline (Page 3) */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 800px;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+        .memory-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.4s;
+            border-top: 4px solid var(--gold);
+        }
+        .memory-card:hover {
+            transform: scale(1.05);
+        }
+        .memory-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        /* 40 Reasons (Page 4) */
+        .reasons-container {
+            max-width: 800px;
+            width: 100%;
+            height: 60vh;
+            overflow-y: auto;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+        .reasons-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        .reasons-container::-webkit-scrollbar-thumb {
+            background: var(--pink-medium);
+            border-radius: 10px;
+        }
+        .reason-item {
+            background: var(--white);
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            border-left: 5px solid var(--gold);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: slideUp 0.5s forwards;
+        }
+
+        /* Confetti / Final Page */
+        .cake {
+            font-size: 6rem;
+            animation: bounce 2s infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes slideUp {
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.2rem; }
+            .card { padding: 25px; }
+            .memory-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- เพลงพื้นหลัง (สามารถเปลี่ยนลิงก์เพลง mp3 ได้) -->
+    <audio id="bgMusic" loop>
+        <!-- ใช้เพลงโรแมนติกที่ไม่มีลิขสิทธิ์เป็นตัวอย่าง คุณสามารถโหลดเพลงที่ชอบแล้วใส่ลิงก์ที่นี่ -->
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="music-btn" onclick="toggleMusic()">เปิดเสียงเพลง 🎵</button>
+
+    <!-- หน้าที่ 1: Welcome -->
+    <div id="page1" class="page active">
+        <h1>สุขสันต์วันเกิดนะ Mommy 💖</h1>
+        <h2>วันนี้เป็นวันพิเศษที่สุดสำหรับคนพิเศษที่สุด</h2>
+        <div class="card" style="background: transparent; border: none; box-shadow: none;">
+            <p style="font-size: 1.5rem; color: var(--pink-dark);">Happy 40th Birthday, Nanpatcharaporn 🎂</p>
+            <button class="btn" onclick="nextPage(1, 2)">เปิดของขวัญ 🎁</button>
+        </div>
+    </div>
+
+    <!-- หน้าที่ 2: Love Message -->
+    <div id="page2" class="page">
+        <div class="card">
+            <h1>ข้อความจากใจ Daddy 💌</h1>
+            <p style="margin-top: 20px; font-weight: 500;">
+                Mommy คือคนที่ทำให้โลกของ Daddy สดใสเสมอ <br><br>
+                ขอบคุณที่เป็นรอยยิ้ม เป็นกำลังใจ และเป็นความสุขของ Daddy ในทุกๆ วัน<br>
+                ไม่ว่าเวลาจะผ่านไปนานแค่ไหน Mommy ก็ยังเป็นคนที่สวยและน่ารักที่สุดในสายตา Daddy เสมอ<br><br>
+                วันเกิดปีนี้ Daddy อยากให้ Mommy รู้ว่า... Daddy รัก Mommy มากที่สุดเลยนะ
+            </p>
+            <button class="btn" onclick="nextPage(2, 3)">อ่านข้อความต่อไป ✨</button>
+        </div>
+    </div>
+
+    <!-- หน้าที่ 3: Beautiful Memories -->
+    <div id="page3" class="page">
+        <h1>ความทรงจำที่สวยงามของเรา 📸</h1>
+        <h2>ทุกช่วงเวลาที่มี Mommy คือสิ่งที่ล้ำค่าที่สุด</h2>
+        <div class="memory-grid">
+            <!-- หากต้องการใส่รูปภาพจริง ให้ลบ <div class="memory-icon"> ออก และใส่ <img src="URL" style="width:100%; border-radius:10px;"> แทน -->
+            <div class="memory-card">
+                <div class="memory-icon">👩‍❤️‍👨</div>
+                <h3>วันแรกที่ได้คุยกัน</h3>
+                <p style="font-size: 1rem; margin-top:10px;">จุดเริ่มต้นของความรักที่สวยงาม</p>
+            </div>
+            <div class="memory-card">
+                <div class="memory-icon">😊</div>
+                <h3>วันที่ทำให้ยิ้มได้ทั้งวัน</h3>
+                <p style="font-size: 1rem; margin-top:10px;">รอยยิ้มของ Mommy คือพลังใจของ Daddy</p>
+            </div>
+            <div class="memory-card">
+                <div class="memory-icon">🌟</div>
+                <h3>ความทรงจำที่สวยที่สุด</h3>
+                <p style="font-size: 1rem; margin-top:10px;">คือทุกๆ วันที่เรามีกันและกัน</p>
+            </div>
+            <div class="memory-card">
+                <div class="memory-icon">🤝</div>
+                <h3>จับมือกันตลอดไป</h3>
+                <p style="font-size: 1rem; margin-top:10px;">Daddy จะอยู่เคียงข้าง Mommy เสมอ</p>
+            </div>
+        </div>
+        <button class="btn" onclick="nextPage(3, 4)">ดูหน้าต่อไป 🌸</button>
+    </div>
+
+    <!-- หน้าที่ 4: Reasons I Love You -->
+    <div id="page4" class="page">
+        <h1>40 เหตุผลที่ Daddy รัก Mommy ❤️</h1>
+        <h2>เพราะปีนี้ Mommy อายุ 40 ปี Daddy เลยมี 40 เหตุผลมาบอก...</h2>
+        <div class="reasons-container" id="reasons-list">
+            <!-- สร้างผ่าน JavaScript -->
+        </div>
+        <button class="btn" onclick="nextPage(4, 5)">หน้าสุดท้าย 🎂</button>
+    </div>
+
+    <!-- หน้าที่ 5: Final Celebration -->
+    <div id="page5" class="page">
+        <div class="cake">🎂</div>
+        <h1>สุขสันต์วันเกิดนะ Mommy ที่รัก 🎉</h1>
+        <div class="card" style="margin-bottom: 20px; border-color: var(--gold);">
+            <p style="font-size: 1.3rem; font-weight: 500;">
+                ขอให้ปีนี้เต็มไปด้วยสุขภาพที่แข็งแรง ความสุข รอยยิ้ม และความรัก<br>
+                ขอให้ทุกสิ่งที่ Mommy ปรารถนาเป็นจริง<br>
+                Daddy จะอยู่ข้างๆ คอยดูแล และเป็นความสุขให้ Mommy เสมอนะ<br><br>
+                <span style="color: var(--pink-dark); font-size: 1.5rem; font-weight: 600;">
+                    จาก Daddy ถึง Mommy ด้วยหัวใจทั้งหมดของฉัน ❤️
+                </span>
+            </p>
+        </div>
+        <button class="btn" onclick="alert('Daddy รัก Mommy นะครับ จุ๊บๆ 😘')">ปิดของขวัญด้วยรอยยิ้ม 😊</button>
+    </div>
+
+    <script>
+        // ควบคุมเพลง
+        let isMusicPlaying = false;
+        const bgMusic = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('music-btn');
+
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                musicBtn.innerText = "เปิดเสียงเพลง 🎵";
+            } else {
+                bgMusic.play();
+                musicBtn.innerText = "ปิดเสียงเพลง 🔇";
+            }
+            isMusicPlaying = !isMusicPlaying;
+        }
+
+        // เปลี่ยนหน้าต่าง
+        function nextPage(current, next) {
+            const currentPage = document.getElementById(`page${current}`);
+            const nextPage = document.getElementById(`page${next}`);
+            
+            currentPage.style.opacity = 0;
+            setTimeout(() => {
+                currentPage.classList.remove('active');
+                nextPage.classList.add('active');
+                // เริ่มแสดงหน้าใหม่
+                setTimeout(() => {
+                    nextPage.style.opacity = 1;
+                    if(next === 4) loadReasons();
+                    if(next === 5) createConfetti();
+                }, 50);
+            }, 800); // รอให้ fade out เสร็จ
+        }
+
+        // สร้างหัวใจลอยพื้นหลัง
+        function createHearts() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = ['💖', '💕', '🌸', '✨', '💗'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 5 + 's'; // 5s - 8s
+            heart.style.fontSize = Math.random() * 1.5 + 1 + 'rem';
+            
+            document.body.appendChild(heart);
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+        setInterval(createHearts, 600);
+
+        // 40 เหตุผลที่รัก (สำหรับหน้า 4)
+        const reasons = [
+            "เพราะ Mommy ใจดีเสมอ", "เพราะรอยยิ้มของ Mommy ทำให้โลกสดใส", "เพราะ Mommy สวยที่สุดในสายตา Daddy", 
+            "เพราะความอบอุ่นที่ Mommy มีให้", "เพราะ Mommy คือคนสำคัญที่สุดในหัวใจ", "เพราะเสียงหัวเราะของ Mommy", 
+            "เพราะทุกครั้งที่กอด Mommy รู้สึกปลอดภัย", "เพราะ Mommy ดูแล Daddy อย่างดีเสมอ", "เพราะเรากินของอร่อยด้วยกัน", 
+            "เพราะความอดทนของ Mommy", "เพราะ Mommy เป็นผู้ฟังที่ดี", "เพราะตาคู่สวยของ Mommy", 
+            "เพราะความอ่อนโยน", "เพราะ Mommy ทำให้ Daddy เป็นคนที่ดีขึ้น", "เพราะความรักที่ไม่มีเงื่อนไข", 
+            "เพราะสัมผัสของ Mommy", "เพราะเราเข้าใจกันและกันเสมอ", "เพราะ Mommy คือเพื่อนที่ดีที่สุด", 
+            "เพราะทุกช่วงเวลาที่มี Mommy คือความสุข", "เพราะความเข้มแข็งของ Mommy", "เพราะ Mommy ให้กำลังใจเสมอ", 
+            "เพราะความน่ารักขี้อ้อน", "เพราะ Mommy ไม่เหมือนใคร", "เพราะเวลาเราอยู่ด้วยกันมันพิเศษที่สุด", 
+            "เพราะ Mommy คือแรงบันดาลใจ", "เพราะกลิ่นหอมของ Mommy", "เพราะความใส่ใจในรายละเอียดเล็กๆ", 
+            "เพราะ Mommy ทำให้บ้านคือ 'บ้าน'", "เพราะเรามีเป้าหมายร่วมกัน", "เพราะความจริงใจ", 
+            "เพราะความเสียสละของ Mommy", "เพราะ Mommy เติมเต็มชีวิต Daddy", "เพราะทุกเช้าที่ตื่นมาเจอ Mommy คือของขวัญ", 
+            "เพราะความผูกพันของเรา", "เพราะ Mommy เก่งและน่ายกย่อง", "เพราะ Mommy คือความสบายใจ", 
+            "เพราะเรารักในสิ่งเดียวกัน", "เพราะ Mommy ทำให้ทุกวันไม่น่าเบื่อ", "เพราะอนาคตของ Daddy ต้องมี Mommy", 
+            "เพราะ Mommy คือรักแท้และรักเดียวของ Daddy"
+        ];
+
+        let reasonsLoaded = false;
+        function loadReasons() {
+            if (reasonsLoaded) return;
+            const container = document.getElementById('reasons-list');
+            reasons.forEach((reason, index) => {
+                setTimeout(() => {
+                    const item = document.createElement('div');
+                    item.className = 'reason-item';
+                    item.innerHTML = `<strong>เหตุผลที่ ${index + 1}:</strong> ${reason}`;
+                    container.appendChild(item);
+                }, index * 200); // ค่อยๆ โผล่มาทีละอัน
+            });
+            reasonsLoaded = true;
+        }
+
+        // เอฟเฟกต์พลุ/Confetti สำหรับหน้า 5
+        function createConfetti() {
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.innerText = ['🎉', '✨', '💖', '🎊'][Math.floor(Math.random() * 4)];
+                    confetti.style.position = 'fixed';
+                    confetti.style.top = '-10vh';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.fontSize = Math.random() * 1.5 + 1 + 'rem';
+                    confetti.style.zIndex = '100';
+                    confetti.style.transition = 'transform 3s linear, opacity 3s';
+                    
+                    document.body.appendChild(confetti);
+
+                    // สร้างการตกลงมา
+                    setTimeout(() => {
+                        confetti.style.transform = `translateY(110vh) rotate(${Math.random() * 360}deg)`;
+                        confetti.style.opacity = 0;
+                    }, 50);
+
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 3000);
+                }, i * 50); // กระจายระยะเวลาการตก
+            }
+        }
+    </script>
+</body>
+</html>
